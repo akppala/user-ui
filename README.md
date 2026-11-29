@@ -1,75 +1,66 @@
-# React + TypeScript + Vite
+# Customer Workspace UI
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React and TypeScript single-page app for viewing and managing customer records. It includes Google sign-in, customer search, server-side pagination, and create, update, and delete actions.
 
-Currently, two official plugins are available:
+## Requirements
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Node.js 22.12 or newer
+- npm
+- The customer backend running and reachable from the browser
+- A Google OAuth 2.0 Web client ID configured for Google Identity Services
 
-## React Compiler
+## Setup
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+From this directory, install the dependencies:
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```sh
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Create a local environment file from the example:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```sh
+cp .env.example .env
 ```
+
+Set the values in `.env`:
+
+| Variable | Purpose | Local default/example |
+| --- | --- | --- |
+| `VITE_API_URL` | Base URL for customer endpoints under `/api/customers` | `http://localhost:8080` |
+| `VITE_USER_API_URL` | Base URL for Google token validation at `/api/auth/me` | `http://localhost:8080` |
+| `VITE_GOOGLE_CLIENT_ID` | Google OAuth Web client ID used by Google Identity Services | Set your configured client ID |
+
+The current app can use the same backend base URL for both API variables. `VITE_USER_API_URL` falls back to `VITE_API_URL` when omitted. These are Vite client-side variables and are included in the browser bundle; do not put secrets in them.
+
+For local development, configure the Google OAuth client with the frontend origin `http://localhost:5173`. The backend must allow that origin through CORS and must validate the ID token against the same Google client ID.
+
+## Run
+
+Start the Vite development server:
+
+```sh
+npm run dev
+```
+
+Open the URL Vite prints, normally <http://localhost:5173>.
+
+The frontend expects these backend endpoints:
+
+- `GET /api/auth/me` accepts `Authorization: Bearer <Google ID token>` and returns the signed-in user profile.
+- `GET /api/customers?page=0&size=25&sort=id,asc` returns a page of customers. An optional `q` query parameter filters results.
+- `POST /api/customers`, `PUT /api/customers/{id}`, and `DELETE /api/customers/{id}` manage customer records.
+
+If the backend uses another host or port, update the API URL variables in `.env` and restart the Vite server.
+
+## Other Commands
+
+```sh
+npm run build    # Type-check and create the production bundle in dist/
+npm run lint     # Run ESLint
+npm run preview  # Preview the production build locally
+```
+
+## Authentication and Session
+
+Google Identity Services is loaded by the sign-in page. The returned ID token is stored in browser `sessionStorage` and sent as a bearer token when loading the current user and making customer API requests. Signing out clears the stored token. Closing the browser tab ends the session storage lifetime.
