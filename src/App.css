@@ -1,0 +1,531 @@
+.account-menu {
+  position: relative;
+  margin-left: auto;
+}
+.account-menu-trigger {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--bg);
+  padding: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+}
+.account-menu-trigger img,
+.account-summary img,
+.profile-details img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.account-avatar-fallback {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #1f2937;
+  color: white;
+  font-weight: 700;
+}
+.account-popover {
+  position: absolute;
+  top: 46px;
+  right: 0;
+  z-index: 50;
+  width: 260px;
+  box-sizing: border-box;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
+  overflow: hidden;
+}
+.account-popover > button {
+  width: 100%;
+  border: 0;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-h);
+  text-align: left;
+  padding: 11px 14px;
+  cursor: pointer;
+}
+.account-popover > button:hover {
+  background: var(--header-bg);
+}
+.account-popover .account-signout {
+  color: #b42318;
+}
+.account-summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+}
+.account-summary img,
+.account-summary .account-avatar-fallback {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+}
+.account-summary div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.account-summary strong,
+.account-summary small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.account-summary small,
+.profile-details small {
+  color: var(--text);
+}
+.profile-heading {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  border-bottom: 1px solid var(--border);
+}
+.profile-heading button {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-h);
+  font-size: 22px;
+  cursor: pointer;
+}
+.profile-details {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 18px 14px;
+  text-align: center;
+}
+.profile-details img,
+.profile-avatar {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 6px;
+}
+.profile-subject {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.auth-loading {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+}
+.login-shell {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  background: #f5f7fb;
+  padding: 24px;
+  box-sizing: border-box;
+}
+.login-card {
+  width: min(380px, 100%);
+  box-sizing: border-box;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  padding: 36px;
+  text-align: center;
+  box-shadow: 0 12px 36px rgba(15, 23, 42, 0.08);
+}
+.login-mark {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 16px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: #1f2937;
+  color: white;
+  font-size: 24px;
+  font-weight: 700;
+}
+.login-eyebrow {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.login-card h1 {
+  font-size: 32px;
+  margin: 8px 0;
+}
+.login-description {
+  margin-bottom: 24px;
+}
+.google-login-button {
+  min-height: 40px;
+  display: flex;
+  justify-content: center;
+}
+.login-error {
+  color: #b42318;
+  margin-top: 16px;
+}
+.login-status {
+  margin-top: 12px;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100dvh;
+}
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh
+}
+
+.header {
+  background-color: var(--header-bg);
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+.logo {
+  height: 40px;
+  margin-right: 10px;
+}
+.footer {
+  background-color: var(--header-bg);
+  padding: 10px 20px;
+  text-align: center;
+  border-top: 1px solid var(--border);
+  width: 100%;
+  box-sizing: border-box; /* Keeps padding inside the 100% width */
+  margin-top: auto;       /* Pushes footer to the bottom of main */
+}
+.container {
+  flex:1;
+  padding: 10px;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+.tablecontainer {
+  overflow-x: auto;
+  border-radius: 10px;
+}
+.table-row {
+  border-bottom: 1px solid var(--border);
+  @media (max-width: 768px) {
+    flex-wrap: wrap;
+    display: flex;
+    margin-bottom: 10px;
+    border: .1px solid gray;
+    border-radius: 4px;
+    padding: 10px;
+    background-color: white;
+    tr{
+      width: 100%;
+      box-sizing: border-box;
+    }
+    td{
+      display: flex;
+      width: 100%;
+      text-align: center;
+      box-sizing: border-box;
+    }
+    td[data-label]::before {
+      flex: 0 0 175px;
+      content: attr(data-label);
+      font-weight: bold;
+      text-align: left;
+      padding-left: 25%;
+    }
+  }
+  
+}
+.table-header {
+  @media(max-width: 768px){
+      display: none;
+  }
+  padding: 5px;
+  height: 40px;
+  background-color: var(--header-bg);
+  border: 1px solid lightgray;
+  color: black;
+  font-weight: normal;
+}
+.table-cell {
+  padding: 5px;
+  text-align: left;
+  background-color: var(--bg);
+}
+.table-header-cell {
+  padding: 5px;
+  text-align: left;
+  background-color: lightgray;
+}
+.rounded-btn {
+  border-radius: 50px;
+  padding: 4px;
+  color: gray;
+  border: none;
+  cursor: pointer;
+  background-image: linear-gradient(to right, white, white);
+  transition: background-image 0.3s ease;
+  height: 20px;
+  width: 20px;
+  border: 1px solid lightgrey;
+}
+.rounded-btn:hover {
+  border: 1px solid gray;
+}
+.edit-btn{
+  height: 30px;
+  width: 50px;
+}
+.save-btn{
+  height: 30px;
+  width: 55px;
+  color:white;
+  background-color: green!important;
+  background-image: linear-gradient(to right, green, darkgreen);
+  transition: background-image 0.3s ease;
+  margin-right: 5px;
+}
+.cancel-btn{
+  height: 30px;
+  width: 55px;
+  color:white;
+  background-color: aliceblue;
+  background-image: linear-gradient(to right, lightgray, gray);
+}
+.add-btn{
+  height: 30px;
+  width: 50px;
+  background-color: aliceblue;
+}
+
+table {
+  border-collapse: separate;
+  background-color: var(--header-bg);
+  border-radius: 10px;
+  overflow: hidden; /* Clips inner cell backgrounds to the rounded corners */
+}
+thead tr{
+  border-top: 1.95px solid gray;
+  border-right: 1.95px solid gray;
+  border-left: 1.95px solid gray;
+}
+.search-container {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  background-color: lightgray;
+  padding: 8px 10px;
+  border-radius: 4px;
+  border: solid .1px gray;
+}
+.search-input {
+  padding: 8px 12px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  width: 100%;
+  max-width: 300px;
+  box-sizing: border-box;
+}
+
+.first-page {
+  background-color: var(--header-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+.last-page {
+  background-color: var(--header-bg);
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  cursor: pointer;
+}
+.previous-page {
+  background-color: var(--header-bg);
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+.next-page {
+  background-color: var(--header-bg);
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+.page-select {
+  border: 1px solid var(--border);
+  padding: 2px 15px;
+  cursor: pointer;
+  vertical-align: middle;
+}
+select {
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+option {
+  padding: 6px 12px;
+}
+.search-input-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pagination {
+  padding: 5px 5px;
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  width: 100%;
+  align-items: center;
+}
+.pagination-container {
+  border-radius: 0px 0px 5px 5px;
+  background-color: lightgray;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  display: flex;
+  width: 100%;
+  border-bottom: 0.1px solid gray;
+  border-right: .1px solid gray;
+  border-left: .1px solid gray;
+}
+.total{
+  color:black;
+  font-size: 14px;
+  display: flex;
+  flex-shrink: 0;
+}
+.page-select-container {
+  color: var(--text-h);
+  font-size: 14px;
+  align-items: center;
+  display: flex;
+  flex-shrink: 0;
+}
+.page-numbers {
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 1;
+  display: flex;
+}
+.pagination-page,
+.pagination-arrow {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text-h);
+  cursor: pointer;
+}
+.pagination-page.active {
+  border-color: #1f2937;
+  background: #1f2937;
+  color: white;
+}
+.pagination-arrow {
+  font-size: 22px;
+  line-height: 1;
+}
+.pagination-page:disabled,
+.pagination-arrow:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.pagination-ellipsis {
+  color: var(--text);
+  padding: 0 2px;
+}
+.table-row:hover td {
+  background-color: beige !important;
+  cursor: pointer !important;
+  transition: 0.2s !important;
+}
+.status-indicator {
+  display: inline-block;
+  border-radius: 20px;
+  width: 80px;
+  margin-right: 5px;
+  padding: 2px;
+  text-align: center;
+}
+.cap-first::first-letter {
+  text-transform: uppercase;
+}
+.margin-right {
+  margin-right: 5px;
+}
+select,
+::picker(select) {
+    appearance: base-select;
+    border: 1px solid gray;
+    border-radius: 4px;
+    background-color: white;
+}
+
+select::picker-icon {
+  color: #333;
+  transition: rotate 0.2s ease;
+}
+
+select:open::picker-icon {
+  rotate: 180deg;
+  border: 1px solid gray;
+  border-radius: 4px;
+}
+input[type="date"] {
+  position: relative;
+  padding: 5px; 
+  border: 1px solid gray;
+  border-radius: 4px;
+  /* Adjust this value to make room for the custom icon */
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0; /* Hides the default icon so you can use a custom background SVG */
+}
+input[type="text"] {
+  position: relative;
+  padding: 5px; 
+  border: 1px solid gray;
+  border-radius: 4px;
+  /* Adjust this value to make room for the custom icon */
+}
+img.disabled {
+  pointer-events: none;
+  opacity: 0.5;
+}
