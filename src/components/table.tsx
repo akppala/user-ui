@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Pagination } from "./pagination";
 import { Search } from "./search";
 import { getAccessToken } from "../auth/token";
-
 export interface CustomerFormData {
   name: string;
   email: string;

@@ -1,4 +1,8 @@
 import { useEffect, useRef, useState } from "react";
+import addCustomerIcon from "../assets/images/add-user.png";
+import downloadIcon from "../assets/images/download.png";
+import clearSearchIcon from "../assets/images/clear-search.png";
+
 export interface CustomerFormData {
   name: string;
   email: string;
@@ -34,12 +38,12 @@ export function Search({ searchQuery, onSearchChange,addCustomer,clearSearch}: {
                     value={searchQuery}
                     onChange={(e) => onSearchChange(e.target.value)} 
                 />
-                <img src="clear-search.png" title="Clear" width="30" height="25" className="rounded-btn" onClick={clearSearch}/>
+                <img src={clearSearchIcon} title="Clear" width="30" height="25" className="rounded-btn" onClick={clearSearch}/>
                 <span></span>
             </div>
             <div className="search-input-container">
-                <img src="add-user.png" title="Add Customer" width="30" height="25" className="rounded-btn" onClick={() => setIsOpen(true)} />
-                <img src="download.png" title="Download" width="30" height="25" className="rounded-btn"/>
+                <img src={addCustomerIcon} title="Add Customer" width="30" height="25" className="rounded-btn" onClick={() => setIsOpen(true)} />
+                <img src={downloadIcon} title="Download" width="30" height="25" className="rounded-btn"/>
                 <CustomerFormModal
                     isOpen={isOpen}
                     onClose={() => setIsOpen(false)}
