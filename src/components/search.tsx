@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import addCustomerIcon from "../assets/images/add-user.png";
 import downloadIcon from "../assets/images/download.png";
 import clearSearchIcon from "../assets/images/clear-search.png";
+import { validateCustomerField } from "./customerValidation";
+import { ErrorMessage } from "./ErrorMessage";
 
 export interface CustomerFormData {
   name: string;
@@ -24,7 +26,13 @@ interface CustomerFormModalProps {
   onSubmit: (customer: CustomerFormData) => void;
 }
 
-export function Search({ searchQuery, onSearchChange,addCustomer,clearSearch}: { searchQuery: string; onSearchChange: (value: string) => void; addCustomer: (customer: CustomerFormData) => void;clearSearch:()=>void}) {
+export function Search({ searchQuery, onSearchChange, addCustomer, clearSearch, onDownload }: {
+  searchQuery: string;
+  onSearchChange: (value: string) => void;
+  addCustomer: (customer: CustomerFormData) => void;
+  clearSearch: () => void;
+  onDownload: () => void;
+}) {
     const [isOpen, setIsOpen] = useState<boolean>(false);
     return (
         <div>
@@ -43,7 +51,7 @@ export function Search({ searchQuery, onSearchChange,addCustomer,clearSearch}: {
             </div>
             <div className="search-input-container">
                 <img src={addCustomerIcon} title="Add Customer" width="30" height="25" className="rounded-btn" onClick={() => setIsOpen(true)} />
-                <img src={downloadIcon} title="Download" width="30" height="25" className="rounded-btn"/>
+                <img src={downloadIcon} title="Download" width="20" height="18" className="rounded-btn" onClick={onDownload} />
                 <CustomerFormModal
                     isOpen={isOpen}
                     onClose={() => setIsOpen(false)}
@@ -59,6 +67,7 @@ export function Search({ searchQuery, onSearchChange,addCustomer,clearSearch}: {
 }
 function CustomerFormModal({ isOpen, onClose, onSubmit }: CustomerFormModalProps) {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<Partial<Record<keyof CustomerFormData, string>>>({});
   const [formData, setFormData] = useState<CustomerFormData>({
     name: '',
     email: '',
@@ -80,17 +89,41 @@ function CustomerFormModal({ isOpen, onClose, onSubmit }: CustomerFormModalProps
     }
   }, [isOpen]);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
+    const field = name as keyof CustomerFormData;
     setFormData((prev) => ({ ...prev, [name]: value }));
+    setFieldErrors((previous) => ({ ...previous, [field]: validateCustomerField(field, value) }));
   };
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const nextErrors = Object.fromEntries(
+      (Object.keys(formData) as (keyof CustomerFormData)[])
+        .map((field) => [field, validateCustomerField(field, formData[field] ?? '')])
+        .filter(([, message]) => message),
+    ) as Partial<Record<keyof CustomerFormData, string>>;
+    setFieldErrors(nextErrors);
+    if (Object.keys(nextErrors).length > 0) return;
+
     onSubmit(formData);
     dialogRef.current?.close();
-    setFormData({ name: '', email: '', phone: '', company: '', accountManager: '' ,lastContacted:''}); // Reset form
+    setFormData({
+      name: '',
+      email: '',
+      phone: '',
+      company: '',
+      accountManager: '',
+      status: 'active',
+      lastContacted: new Date().toISOString().split('T')[0],
+    });
   };
+
+  const fieldProps = (name: keyof CustomerFormData) => ({
+    'aria-invalid': Boolean(fieldErrors[name]),
+    style: { ...styles.input, ...(fieldErrors[name] ? styles.invalidInput : {}) },
+  });
+  const validationSummary = Object.values(fieldErrors).filter(Boolean).join(' ');
 
   return (
     <dialog
@@ -105,7 +138,14 @@ function CustomerFormModal({ isOpen, onClose, onSubmit }: CustomerFormModalProps
         </button>
       </div>
      <div style={{ padding: '0 4rem' }}>
-      <form onSubmit={handleSubmit} style={styles.form}>
+      <form onSubmit={handleSubmit} style={styles.form} noValidate>
+        {validationSummary && (
+          <ErrorMessage
+            title="Please correct the highlighted fields"
+            message={validationSummary}
+            onDismiss={() => setFieldErrors({})}
+          />
+        )}
         <label style={styles.label}>
           Full Name *
           <input
@@ -113,8 +153,9 @@ function CustomerFormModal({ isOpen, onClose, onSubmit }: CustomerFormModalProps
             name="name"
             value={formData.name}
             onChange={handleChange}
-            required
-            style={styles.input}
+            onBlur={(event) => setFieldErrors((previous) => ({ ...previous, name: validateCustomerField('name', event.target.value) }))}
+            maxLength={255}
+            {...fieldProps('name')}
             placeholder="Jane Doe"
           />
         </label>
@@ -126,43 +167,77 @@ function CustomerFormModal({ isOpen, onClose, onSubmit }: CustomerFormModalProps
             name="email"
             value={formData.email}
             onChange={handleChange}
-            required
-            style={styles.input}
+            onBlur={(event) => setFieldErrors((previous) => ({ ...previous, email: validateCustomerField('email', event.target.value) }))}
+            maxLength={255}
+            {...fieldProps('email')}
             placeholder="jane@example.com"
           />
         </label>
 
         <label style={styles.label}>
-          Phone Number
+          Phone Number *
           <input
             type="tel"
             name="phone"
             value={formData.phone}
             onChange={handleChange}
-            style={styles.input}
+            onBlur={(event) => setFieldErrors((previous) => ({ ...previous, phone: validateCustomerField('phone', event.target.value) }))}
+            maxLength={50}
+            {...fieldProps('phone')}
             placeholder="+1 (555) 000-0000"
           />
         </label>
         <label style={styles.label}>
-          Manager
+          Manager *
           <input
             type="text"
             name="accountManager"
             value={formData.accountManager}
             onChange={handleChange}
-            style={styles.input}
+            onBlur={(event) => setFieldErrors((previous) => ({ ...previous, accountManager: validateCustomerField('accountManager', event.target.value) }))}
+            maxLength={255}
+            {...fieldProps('accountManager')}
             placeholder="Jane Doe"
           />
         </label>
         <label style={styles.label}>
-          Company
+          Company *
           <input
             type="text"
             name="company"
             value={formData.company}
             onChange={handleChange}
-            style={styles.input}
+            onBlur={(event) => setFieldErrors((previous) => ({ ...previous, company: validateCustomerField('company', event.target.value) }))}
+            maxLength={255}
+            {...fieldProps('company')}
             placeholder="Acme Corp"
+          />
+        </label>
+        <label style={styles.label}>
+          Status *
+          <select
+            name="status"
+            value={formData.status}
+            onChange={handleChange}
+            aria-invalid={Boolean(fieldErrors.status)}
+            style={{ ...styles.input, ...(fieldErrors.status ? styles.invalidInput : {}) }}
+          >
+            <option value="active">Active</option>
+            <option value="prospect">Prospect</option>
+            <option value="churned">Churned</option>
+          </select>
+        </label>
+        <label style={styles.label}>
+          Last Contacted *
+          <input
+            type="date"
+            name="lastContacted"
+            value={formData.lastContacted}
+            max={new Date().toISOString().split('T')[0]}
+            onChange={handleChange}
+            onBlur={(event) => setFieldErrors((previous) => ({ ...previous, lastContacted: validateCustomerField('lastContacted', event.target.value) }))}
+            aria-invalid={Boolean(fieldErrors.lastContacted)}
+            style={{ ...styles.input, ...(fieldErrors.lastContacted ? styles.invalidInput : {}) }}
           />
         </label>
         <div style={styles.actions}>
@@ -216,6 +291,10 @@ const styles: Record<string, React.CSSProperties> = {
     borderRadius: '4px',
     border: '1px solid #ccc',
     fontSize: '1rem',
+  },
+  invalidInput: {
+    border: '1px solid #b42318',
+    outlineColor: '#b42318',
   },
   actions: {
     display: 'flex',

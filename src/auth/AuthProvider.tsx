@@ -37,7 +37,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       headers: { Authorization: `Bearer ${token}` },
     })
     if (!response.ok) throw new Error('Your Google sign-in could not be verified.')
-    return response.json()
+    let res = await response.json()
+    return res.data
   }
 
   async function signIn(credential: string) {

@@ -183,6 +183,49 @@
   color: #b42318;
   margin-top: 16px;
 }
+.error-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 10px 0;
+  padding: 12px 14px;
+  border: 1px solid #e7a4a0;
+  border-radius: 6px;
+  background: #fff3f2;
+  color: #7a271a;
+  text-align: left;
+}
+.error-message-icon {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #b42318;
+  color: white;
+  font-weight: 700;
+}
+.error-message-content {
+  flex: 1;
+  min-width: 0;
+}
+.error-message-content p {
+  margin-top: 2px;
+  overflow-wrap: anywhere;
+}
+.error-message-dismiss {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.customer-edit-input[aria-invalid="true"] {
+  border: 1px solid #b42318;
+  outline-color: #b42318;
+}
 .login-status {
   margin-top: 12px;
 }
