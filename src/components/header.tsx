@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { useAuth } from '../auth/AuthProvider'
+import { useAuth } from '../auth/auth-provider'
 
 export default function Header() {
     const { user, signOut } = useAuth()

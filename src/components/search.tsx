@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import addCustomerIcon from "../assets/images/add-user.png";
 import downloadIcon from "../assets/images/download.png";
 import clearSearchIcon from "../assets/images/clear-search.png";
-import { validateCustomerField } from "./customerValidation";
-import { ErrorMessage } from "./ErrorMessage";
+import { validateCustomerField } from "./customer-validation";
+import { ErrorMessage } from "./error-message";
 
 export interface CustomerFormData {
   name: string;

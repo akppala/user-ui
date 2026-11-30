@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { useAuth } from './AuthProvider'
+import { useAuth } from './auth-provider'
 
 const googleClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID?.trim() ?? ''
 const googleScriptUrl = 'https://accounts.google.com/gsi/client'

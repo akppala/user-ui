@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { Pagination } from "./pagination";
 import { Search } from "./search";
-import { ErrorMessage } from "./ErrorMessage";
+import { ErrorMessage } from "./error-message";
 import { getAccessToken } from "../auth/token";
 import editIcon from "../assets/images/edit-round-line-icon.png";
 import deleteIcon from "../assets/images/delete.png";
-import { validateCustomerField } from "./customerValidation";
+import { validateCustomerField } from "./customer-validation";
 export interface CustomerFormData {
   name: string;
   email: string;
@@ -40,7 +40,7 @@ function errorText(error: unknown, fallback: string): string {
     return error instanceof Error && error.message ? error.message : fallback;
 }
 
-export function Table() {
+export function Table({ onTotalItemsChange }: { onTotalItemsChange?: (total: number) => void }) {
     const [data,setData] = useState<any[]>([]);
     const [pageSize, setPageSize] = useState<number>(25);
     const [currentPage, setCurrentPage] = useState<number>(0);
@@ -206,12 +206,15 @@ export function Table() {
                     return;
                 }
                 setData(page.content ?? []);
-                setTotalItems(page.totalElements ?? 0);
+                const total = page.totalElements ?? 0;
+                setTotalItems(total);
+                onTotalItemsChange?.(total);
             })
             .catch((error: unknown) => {
                 if (error instanceof DOMException && error.name === 'AbortError') return;
                 setData([]);
                 setTotalItems(0);
+                onTotalItemsChange?.(0);
                 setError(errorText(error, 'Could not load customers.'));
             });
 
