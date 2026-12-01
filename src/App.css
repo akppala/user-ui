@@ -391,6 +391,204 @@ html, body, #root {
 .overview-link:hover {
   text-decoration: underline;
 }
+.customer-dashboard {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+}
+.dashboard-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.dashboard-topline .overview-breadcrumb {
+  margin: 0;
+}
+.customer-dashboard > h1 {
+  margin: 0 0 6px;
+  color: #172b45;
+  font-size: 30px;
+}
+.customer-dashboard .overview-description {
+  margin-bottom: 22px;
+}
+.dashboard-loading {
+  padding: 28px 0;
+  color: #526478;
+}
+.dashboard-metrics {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 28px;
+}
+.dashboard-metric {
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid #d7e0e9;
+  border-top: 3px solid #1f3a5f;
+  border-radius: 4px;
+  background: #fff;
+}
+.dashboard-metric span {
+  display: block;
+  color: #526478;
+  font-size: 12px;
+}
+.dashboard-metric strong {
+  display: block;
+  margin-top: 6px;
+  color: #172b45;
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+.dashboard-metric-green {
+  border-top-color: #28715c;
+}
+.dashboard-metric-amber {
+  border-top-color: #b7791f;
+}
+.dashboard-metric-red {
+  border-top-color: #b34a48;
+}
+.reporting-hierarchy {
+  border-top: 1px solid #d7e0e9;
+}
+.dashboard-section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 0 12px;
+}
+.dashboard-section-heading h2 {
+  margin: 0;
+  color: #233b59;
+  font-size: 18px;
+  font-weight: 600;
+}
+.dashboard-section-heading p {
+  margin-top: 3px;
+  color: #64748b;
+  font-size: 13px;
+}
+.hierarchy-total,
+.hierarchy-count {
+  color: #64748b;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.manager-tree {
+  border-top: 1px solid #d7e0e9;
+}
+.manager-branch {
+  border-bottom: 1px solid #d7e0e9;
+}
+.manager-branch-heading,
+.company-branch-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  cursor: pointer;
+  list-style-position: inside;
+}
+.manager-branch-heading strong,
+.company-branch-heading strong {
+  flex: 1;
+  color: #233b59;
+  font-size: 14px;
+  font-weight: 600;
+}
+.hierarchy-manager-icon,
+.hierarchy-company-icon {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 26px;
+  border-radius: 50%;
+  background: #e8eef5;
+  color: #1f3a5f;
+  font-size: 11px;
+  font-weight: 700;
+}
+.hierarchy-company-icon {
+  border-radius: 4px;
+  background: #edf4f1;
+  color: #28715c;
+}
+.company-branches {
+  margin: 0 0 12px 22px;
+  padding-left: 16px;
+  border-left: 1px solid #d7e0e9;
+}
+.company-branch {
+  border-top: 1px solid #e8edf2;
+}
+.company-branch-heading {
+  min-height: 42px;
+}
+.hierarchy-customer-list {
+  margin: 0 0 8px 18px;
+  padding: 0 0 0 16px;
+  border-left: 1px solid #e8edf2;
+  list-style: none;
+}
+.hierarchy-customer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 42px;
+  padding: 6px 10px;
+  border-bottom: 1px solid #eef2f6;
+}
+.hierarchy-customer:last-child {
+  border-bottom: 0;
+}
+.hierarchy-customer-identity {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.hierarchy-customer-identity strong {
+  overflow: hidden;
+  color: #334155;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hierarchy-customer-identity span {
+  overflow: hidden;
+  color: #64748b;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dashboard-status {
+  padding: 3px 8px;
+  border-radius: 12px;
+  background: #edf4f1;
+  color: #28715c;
+  font-size: 11px;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+.dashboard-status-prospect {
+  background: #fbf3e5;
+  color: #956313;
+}
+.dashboard-status-churned {
+  background: #f9eceb;
+  color: #a53d3a;
+}
+.dashboard-empty {
+  padding: 22px 0;
+  color: #64748b;
+}
 .table {
   width: 100%;
   border-collapse: separate;
@@ -787,6 +985,24 @@ img.disabled {
 }
 
 @media (max-width: 640px) {
+  .dashboard-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dashboard-topline {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .dashboard-section-heading {
+    align-items: flex-start;
+  }
+  .company-branches {
+    margin-left: 12px;
+    padding-left: 10px;
+  }
+  .hierarchy-customer-list {
+    margin-left: 10px;
+    padding-left: 8px;
+  }
   .search-container {
     grid-template-columns: minmax(0, 1fr);
   }

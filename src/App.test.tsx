@@ -8,8 +8,14 @@ vi.mock('./auth/login-page', () => ({ default: () => <div>Login screen</div> }))
 vi.mock('./components/header', () => ({ default: () => <header>Workspace header</header> }))
 vi.mock('./components/footer', () => ({ Footer: () => <footer>Workspace footer</footer> }))
 vi.mock('./components/table', () => ({
-  Table: ({ onTotalItemsChange }: { onTotalItemsChange: (total: number) => void }) => (
-    <button type="button" onClick={() => onTotalItemsChange(12)}>Load customer total</button>
+  Table: () => <div>Customer table</div>,
+}))
+vi.mock('./components/customer-dashboard', () => ({
+  CustomerDashboard: ({ onOpenCustomers }: { onOpenCustomers: () => void }) => (
+    <div>
+      <h1>Customer overview</h1>
+      <button type="button" onClick={onOpenCustomers}>Open customer directory</button>
+    </div>
   ),
 }))
 
@@ -42,21 +48,17 @@ describe('App workspace', () => {
     expect(screen.getByText('Login screen')).toBeInTheDocument()
   })
 
-  it('navigates between Overview and Customers and displays the customer total', () => {
+  it('navigates between Overview and Customers and opens the customer directory from Overview', () => {
     mockedUseAuth.mockReturnValue({ user, loading: false, error: '', signIn: vi.fn(), signOut: vi.fn() })
     render(<App />)
 
     expect(screen.getByText('Workspace header')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: /Overview/ }))
-    expect(screen.getByRole('heading', { name: 'Overview' })).toBeInTheDocument()
-    expect(screen.getByText('—')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Customer overview' })).toBeInTheDocument()
 
-    fireEvent.click(screen.getByRole('button', { name: /Customers/ }))
-    fireEvent.click(screen.getByRole('button', { name: 'Load customer total' }))
-    fireEvent.click(screen.getByRole('button', { name: /Overview/ }))
-    expect(screen.getByText('12')).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: /Open customer directory/ }))
-    expect(screen.getByRole('button', { name: 'Load customer total' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Open customer directory' }))
+    expect(screen.getByText('Customer table')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Customers' })).toHaveAttribute('aria-current', 'page')
     expect(screen.getByRole('contentinfo')).toHaveTextContent('Workspace footer')
   })
 })

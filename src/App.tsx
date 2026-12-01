@@ -3,6 +3,7 @@ import './App.css'
 import Headers from './components/header'
 import { Footer } from './components/footer'
 import { Table } from './components/table'
+import { CustomerDashboard } from './components/customer-dashboard'
 import LoginPage from './auth/login-page'
 import { useAuth } from './auth/auth-provider'
 
@@ -11,7 +12,6 @@ type WorkspacePage = 'overview' | 'customers'
 function App() {
   const { user, loading } = useAuth()
   const [activePage, setActivePage] = useState<WorkspacePage>('customers')
-  const [customerCount, setCustomerCount] = useState<number | null>(null)
 
   if (loading) {
     return <main className="auth-loading" role="status">Verifying your Google sign-in...</main>
@@ -48,21 +48,9 @@ function App() {
         </aside>
         <main className="workspace-content">
           {activePage === 'customers' ? (
-            <Table onTotalItemsChange={setCustomerCount} />
+            <Table />
           ) : (
-            <section className="overview-view" aria-labelledby="overview-title">
-              <div className="overview-breadcrumb">Workspace <span>/</span> Overview</div>
-              <p className="overview-eyebrow">CUSTOMER WORKSPACE</p>
-              <h1 id="overview-title">Overview</h1>
-              <p className="overview-description">A summary of your customer directory.</p>
-              <div className="overview-metric">
-                <span>Total customers</span>
-                <strong>{customerCount ?? '—'}</strong>
-              </div>
-              <button className="overview-link" type="button" onClick={() => setActivePage('customers')}>
-                Open customer directory <span aria-hidden="true">→</span>
-              </button>
-            </section>
+            <CustomerDashboard onOpenCustomers={() => setActivePage('customers')} />
           )}
         </main>
       </div>
