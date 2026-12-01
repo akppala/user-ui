@@ -1,5 +1,7 @@
 import leftArrowIcon from "../assets/images/left-arrow.png";
 import rightArrowIcon from "../assets/images/arrow-right.png";
+import firstPageIcon from "../assets/images/start.png";
+import lastPageIcon from "../assets/images/end.png";
 
 
 interface PaginationProps {
@@ -25,6 +27,16 @@ export function Pagination({ totalItems, pageSize, currentPage, setPageSize, onP
             <div className="pagination">
                 <div className="total">Items: {firstItem}-{lastItem} of {totalItems}</div>
                 <div className="page-numbers" aria-label="Pagination">
+                    <button
+                        type="button"
+                        className={`rounded-btn page-jump-control ${currentPage === 0 || totalPages <= 1 ? 'disabled' : ''}`}
+                        title="First page"
+                        aria-label="First page"
+                        disabled={currentPage === 0 || totalPages <= 1}
+                        onClick={() => onPageChange(0)}
+                    >
+                        <img src={firstPageIcon} alt="" />
+                    </button>
                     <img src={leftArrowIcon} title="Previous page" width="30" height="25" className={`rounded-btn ${currentPage === 0 || totalPages <= 1 ? 'disabled' : ''}`} onClick={() => onPageChange(currentPage - 1)} />
                     {firstVisiblePage > 0 && <span className="pagination-ellipsis" aria-hidden="true">...</span>}
                     {visiblePages.map((page) => (
@@ -40,7 +52,17 @@ export function Pagination({ totalItems, pageSize, currentPage, setPageSize, onP
                     {firstVisiblePage + visiblePages.length < totalPages && (
                         <span className="pagination-ellipsis" aria-hidden="true">...</span>
                     )}
-                    <img src={rightArrowIcon} title="Next page" width="30" height="25" className={`rounded-btn ${currentPage === 0 || totalPages <= 1 ? 'disabled' : ''}`} onClick={() => onPageChange(currentPage + 1)} />
+                    <img src={rightArrowIcon} title="Next page" width="30" height="25" className={`rounded-btn ${currentPage >= totalPages - 1 || totalPages <= 1 ? 'disabled' : ''}`} onClick={() => onPageChange(currentPage + 1)} />
+                    <button
+                        type="button"
+                        className={`rounded-btn page-jump-control ${currentPage >= totalPages - 1 || totalPages <= 1 ? 'disabled' : ''}`}
+                        title="Last page"
+                        aria-label="Last page"
+                        disabled={currentPage >= totalPages - 1 || totalPages <= 1}
+                        onClick={() => onPageChange(totalPages - 1)}
+                    >
+                        <img src={lastPageIcon} alt="" />
+                    </button>
                 </div>
                 <div className="page-select-container">
                     <select className="page-select" value={pageSize} onChange={(event) => setPageSize(Number(event.target.value))}>

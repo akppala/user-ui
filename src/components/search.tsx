@@ -35,32 +35,33 @@ export function Search({ searchQuery, onSearchChange, addCustomer, clearSearch, 
 }) {
     const [isOpen, setIsOpen] = useState<boolean>(false);
     return (
-        <div>
-        <div></div>
-        <div className="search-container">
-            <div className="search-input-container">
+      <div className="search-container">
+        <div className="search-input-container search-field">
                 <input 
                     type="text" 
                     placeholder="Search..." 
                     className="search-input" 
+            aria-label="Search customers"
                     value={searchQuery}
                     onChange={(e) => onSearchChange(e.target.value)} 
                 />
-                <img src={clearSearchIcon} title="Clear" width="30" height="25" className="rounded-btn" onClick={clearSearch}/>
-                <span></span>
+          <button type="button" className="search-icon-button" title="Clear search" aria-label="Clear search" onClick={clearSearch}>
+            <img src={clearSearchIcon} alt="" />
+          </button>
             </div>
-            <div className="search-input-container">
-                <img src={addCustomerIcon} title="Add Customer" width="30" height="25" className="rounded-btn" onClick={() => setIsOpen(true)} />
-                <img src={downloadIcon} title="Download" width="20" height="18" className="rounded-btn" onClick={onDownload} />
+        <div className="search-input-container search-actions">
+          <button type="button" className="search-icon-button" title="Add customer" aria-label="Add customer" onClick={() => setIsOpen(true)}>
+            <img src={addCustomerIcon} alt="" />
+          </button>
+          <button type="button" className="search-icon-button" title="Download Excel" aria-label="Download visible customers as Excel" onClick={onDownload}>
+            <img src={downloadIcon} alt="" />
+          </button>
                 <CustomerFormModal
                     isOpen={isOpen}
                     onClose={() => setIsOpen(false)}
                     onSubmit={addCustomer}
                 />
             </div>
-        </div>
-        <div>
-        </div>
         </div>
     );
 
