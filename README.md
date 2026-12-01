@@ -57,9 +57,13 @@ If the backend uses another host or port, update the API URL variables in `.env`
 
 ```sh
 npm run build    # Type-check and create the production bundle in dist/
+npm test         # Run the unit test suite once
+npm run test:coverage # Run tests and generate coverage reports (90% minimum line coverage)
 npm run lint     # Run ESLint
 npm run preview  # Preview the production build locally
 ```
+
+Coverage reports are written to `coverage/`, including an HTML report at `coverage/index.html`.
 
 ## Authentication and Session
 
