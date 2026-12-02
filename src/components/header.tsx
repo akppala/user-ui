@@ -34,7 +34,7 @@ export default function Header() {
     return (
         <header className="header">
             <img src="logo.svg" alt="Logo" className="logo" width="28" height="28" />
-            <h2 className="text-xl font-bold" style={{ margin: 0 }}>My Application</h2>
+            <h2 className="text-xl font-bold" style={{ margin: 0 }}>Customer Portal</h2>
 
             <div className="account-menu" ref={menuRef}>
                 <button

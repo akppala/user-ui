@@ -611,7 +611,6 @@ html, body, #root {
     margin-bottom: 10px;
     border: .1px solid gray;
     border-radius: 4px;
-    padding: 10px;
     background-color: white;
     tr{
       width: 100%;
@@ -622,6 +621,7 @@ html, body, #root {
       width: 100%;
       text-align: center;
       box-sizing: border-box;
+      border:0px;
     }
     td[data-label]::before {
       flex: 0 0 175px;
